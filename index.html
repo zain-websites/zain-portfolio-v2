@@ -136,7 +136,46 @@ footer{border-top:1px solid var(--line);padding:60px 6vw 34px;background:rgba(0,
 @media(max-width:700px){.ring-wrap{height:285px}.rcard{width:162px;height:124px;left:-81px;top:-62px}.rcard img{height:84px}.bars{grid-template-columns:1fr}.ggrid,.ugrid{grid-template-columns:1fr 1fr;gap:10px}.gcard{padding:6px}}
 @media(max-width:480px){.sites,.pgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ring,.track{animation:none}.reveal{opacity:1;transform:none}}
-</style></head><body>
+
+/* VIDEO-MATCH v3 */
+#loader{position:fixed;inset:0;z-index:200;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.done{opacity:0;pointer-events:none}
+#loader b{font-family:Archivo;font-size:clamp(3rem,12vw,5.5rem);font-weight:900}
+#loader b i{font-style:normal;color:var(--red)}
+#loader p{letter-spacing:.4em;font-size:.68rem;text-transform:uppercase;color:var(--mut);text-align:center;padding:0 20px}
+#loader .lbar{width:min(320px,70vw);height:3px;background:rgba(255,255,255,.12)}#loader .lbar i{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 14px var(--red)}
+.giant{display:none}
+.hero{padding-top:96px}
+.hero-grid{grid-template-columns:1fr 1.05fr;border:1px solid rgba(255,60,60,.35);border-radius:18px;overflow:hidden;background:linear-gradient(105deg,#0a0506 42%,rgba(180,0,18,.55) 75%,#e8001a);min-height:78svh;gap:0}
+.hero-grid>div:first-child{padding:56px 44px;align-self:center}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.6rem);white-space:nowrap}
+.hero h1 .out{display:inline;color:#fff;-webkit-text-stroke:0;margin-left:.28em}
+.portrait{align-self:stretch}
+.portrait::before{display:none}
+.portrait img{height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;filter:saturate(1.15) contrast(1.05)}
+.portrait figcaption{display:none}
+.xlines{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 49.7%,rgba(0,0,0,.85) 50%,transparent 50.3%),linear-gradient(-115deg,transparent 49.7%,rgba(0,0,0,.85) 50%,transparent 50.3%);z-index:1}
+.stats{grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:34px}
+.stats div{background:none;border:0;padding:4px 0;text-align:left}
+.stats strong{font-size:clamp(1.6rem,5vw,2.4rem);color:#fff}.stats strong::after{content:"+";color:var(--red)}
+.head{text-align:center}.head .lead{margin-left:auto;margin-right:auto}
+h2{font-size:clamp(2rem,5.5vw,3.4rem)}
+.head h2{position:relative;display:inline-block}
+.head h2::after{content:"";display:block;width:64px;height:4px;background:var(--red);border-radius:99px;margin:14px auto 0;box-shadow:0 0 16px var(--red)}
+.bio{grid-template-columns:1.1fr .9fr}
+.bio>div:last-child{order:-1;background:rgba(255,30,45,.05);border:1px solid var(--line);border-radius:18px;padding:38px}
+.bio-img{max-width:340px;margin:auto;animation:swing 5s ease-in-out infinite;transform-origin:top center}
+.bio-img::before{content:"";position:absolute;left:50%;top:-64px;width:120px;height:70px;border-left:2px solid rgba(255,255,255,.5);border-right:2px solid rgba(255,255,255,.5);transform:translateX(-50%) rotate(0deg);clip-path:polygon(50% 0,0 100%,100% 100%);background:transparent}
+@keyframes swing{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(-1.6deg)}}
+#services .cards{grid-template-columns:1fr;max-width:880px;margin:auto;gap:12px}
+#services .card{padding:22px 64px 22px 26px;position:relative;border-radius:14px}
+#services .card::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--red2);font-weight:900}
+.bars .skill{background:rgba(255,30,45,.05);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.toolkit{text-align:center;padding:70px 6vw 10px}
+.contact{grid-template-columns:1fr;max-width:760px;margin:auto;text-align:center}
+.contact .lines{text-align:left}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.portrait{order:2;max-height:52svh}.hero-grid>div:first-child{padding:40px 26px 10px}.hero h1{white-space:normal}.stats{grid-template-columns:1fr 1fr}.bio{grid-template-columns:1fr}.bio-img{margin-top:70px}}
+</style></head><body><div id="loader"><b><span id="lpct">0</span><i>%</i></b><div class="lbar"><i id="lfill"></i></div><p>Every website drives real business</p></div>
 <canvas id="embers" aria-hidden="true"></canvas>
 <header class="nav" id="nav">
 <a class="brand" href="#top"><span class="mark">Z</span><span>Zain <em>Web Developer</em></span></a>
@@ -153,7 +192,7 @@ footer{border-top:1px solid var(--line);padding:60px 6vw 34px;background:rgba(0,
 <p class="eyebrow reveal">● Premium Websites · Worldwide · Sadiqabad, Pakistan</p>
 <h1 class="reveal">Zain<span class="out">Akram<i>.</i></span></h1>
 <p class="role reveal">Premium Website Designer &amp; Developer<br>AI Images · UGC Ads · Digital Khata · Digital Products</p>
-<p class="sub reveal">Elegant, fast websites for cafés, clinics, stores and brands — designed in Sadiqabad, Pakistan, delivered worldwide. Menus, booking, counter billing and checkout, built properly and priced honestly.</p>
+<p class="sub reveal">A portfolio that makes people stop scrolling. Elegant, fast websites for cafés, clinics, stores and brands — designed in Sadiqabad, Pakistan, delivered worldwide. Menus, booking, counter billing and checkout, built properly and priced honestly.</p>
 <div class="ctas reveal"><a class="btn red" href="#contact">Start a Project</a><a class="btn" href="#work">View 18 Demos</a></div>
 <div class="stats reveal">
 <div><strong>18</strong><span>showcase websites, 18 industries</span></div>
@@ -161,7 +200,7 @@ footer{border-top:1px solid var(--line);padding:60px 6vw 34px;background:rgba(0,
 <div><strong>50%</strong><span>advance to start — rest on launch</span></div>
 <div><strong>PKR 20k</strong><span>starting price, one-time</span></div>
 </div></div>
-<figure class="portrait reveal"><img src="assets/hero-zain.jpg" alt="Zain Akram — premium website designer, Sadiqabad, Pakistan" fetchpriority="high">
+<figure class="portrait reveal"><div class="xlines"></div><img src="assets/hero-zain.jpg" alt="Zain Akram — premium website designer, Sadiqabad, Pakistan" fetchpriority="high">
 <figcaption><strong>Zain Akram</strong><span>Founder, Zain Web Developer · Pakistan → Worldwide</span><span class="badge">Premium Websites · AI Images · UGC Ads</span></figcaption></figure>
 </div></section>
 
@@ -177,14 +216,14 @@ footer{border-top:1px solid var(--line);padding:60px 6vw 34px;background:rgba(0,
 
 <!-- 3 SKILLS + ROTATING SITES -->
 <section class="section skills" id="skills">
-<div class="head reveal"><p class="eyebrow">My Skills</p><h2>Skills<em>.</em></h2>
+<div class="head reveal"><p class="eyebrow">My Skills</p><h2>Web Skills<em>.</em></h2>
 <p class="lead">Watch the live sites rotate — then open any of them below and test it the way your customer would.</p></div>
 <div class="ring-wrap reveal"><div class="ring" id="ring"><a class="rcard" style="--i:0" href="https://chai-crumb-cafe.pages.dev" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop" alt="Chai &amp; Crumb Café" loading="lazy"><span>Chai &amp; Crumb Café</span></a><a class="rcard" style="--i:1" href="https://saffron-smoke-restaurant.pages.dev" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1200&auto=format&fit=crop" alt="Saffron &amp; Smoke" loading="lazy"><span>Saffron &amp; Smoke</span></a><a class="rcard" style="--i:2" href="https://lumiere-dental-clinic.pages.dev" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?q=80&w=1200&auto=format&fit=crop" alt="Lumière Dental &amp; Aesthetics" loading="lazy"><span>Lumière Dental &amp; Aesthetics</span></a><a class="rcard" style="--i:3" href="https://skyline-estates-7ck.pages.dev" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1200&auto=format&fit=crop" alt="Skyline Estates" loading="lazy"><span>Skyline Estates</span></a><a class="rcard" style="--i:4" href="https://velvet-aura-salon.pages.dev" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?q=80&w=1200&auto=format&fit=crop" alt="Velvet Aura Salon &amp; Spa" loading="lazy"><span>Velvet Aura Salon &amp; Spa</span></a><a class="rcard" style="--i:5" href="https://noor-atelier-store.pages.dev" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?q=80&w=1200&auto=format&fit=crop" alt="Noor Atelier Store" loading="lazy"><span>Noor Atelier Store</span></a><a class="rcard" style="--i:6" href="https://ironpulse-fitness-6yu.pages.dev" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?q=80&w=1200&auto=format&fit=crop" alt="IronPulse Fitness" loading="lazy"><span>IronPulse Fitness</span></a><a class="rcard" style="--i:7" href="https://the-pearl-hotel.pages.dev" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop" alt="The Pearl Hotel" loading="lazy"><span>The Pearl Hotel</span></a><a class="rcard" style="--i:8" href="https://lex-partners-law.pages.dev" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=1200&auto=format&fit=crop" alt="Lex &amp; Partners" loading="lazy"><span>Lex &amp; Partners</span></a><a class="rcard" style="--i:9" href="https://atelier-interiors-9hn.pages.dev" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop" alt="Atelier Interiors" loading="lazy"><span>Atelier Interiors</span></a></div><div class="floor"></div></div>
 <div class="bars reveal" id="bars"><div class="skill"><div class="stop"><span>Premium Website Design</span><b>95%</b></div><div class="bar"><i data-w="95"></i></div></div><div class="skill"><div class="stop"><span>E-commerce & Online Stores</span><b>92%</b></div><div class="bar"><i data-w="92"></i></div></div><div class="skill"><div class="stop"><span>Booking & Counter Billing</span><b>94%</b></div><div class="bar"><i data-w="94"></i></div></div><div class="skill"><div class="stop"><span>Admin Panels & Dashboards</span><b>90%</b></div><div class="bar"><i data-w="90"></i></div></div><div class="skill"><div class="stop"><span>AI Product Images</span><b>93%</b></div><div class="bar"><i data-w="93"></i></div></div><div class="skill"><div class="stop"><span>UGC Ad Videos</span><b>91%</b></div><div class="bar"><i data-w="91"></i></div></div><div class="skill"><div class="stop"><span>Digital Khata Systems</span><b>96%</b></div><div class="bar"><i data-w="96"></i></div></div><div class="skill"><div class="stop"><span>Digital Products</span><b>89%</b></div><div class="bar"><i data-w="89"></i></div></div></div>
 </section>
 
 <!-- 4 TWO MARQUEE STRIPS -->
-<div class="strip a" aria-hidden="true"><div class="track"><span>Whop ✦ Contra ✦ LinkedIn ✦ Instagram ✦ GitHub ✦ Cloudflare ✦ Supabase ✦ Neon ✦ WhatsApp Ordering ✦ </span><span>Whop ✦ Contra ✦ LinkedIn ✦ Instagram ✦ GitHub ✦ Cloudflare ✦ Supabase ✦ Neon ✦ WhatsApp Ordering ✦ </span></div></div>
+<div class="toolkit reveal"><p class="eyebrow">Platforms &amp; Tools</p><h2>My Toolkit<em>.</em></h2></div><div class="strip a" aria-hidden="true"><div class="track"><span>Whop ✦ Contra ✦ LinkedIn ✦ Instagram ✦ GitHub ✦ Cloudflare ✦ Supabase ✦ Neon ✦ WhatsApp Ordering ✦ </span><span>Whop ✦ Contra ✦ LinkedIn ✦ Instagram ✦ GitHub ✦ Cloudflare ✦ Supabase ✦ Neon ✦ WhatsApp Ordering ✦ </span></div></div>
 <div class="strip b" aria-hidden="true"><div class="track"><span>Cafés ✦ Restaurants ✦ Clinics ✦ Salons ✦ Hotels ✦ Gyms ✦ Real Estate ✦ Jewellery ✦ Fashion Stores ✦ Car Showrooms ✦ Weddings ✦ Academies ✦ </span><span>Cafés ✦ Restaurants ✦ Clinics ✦ Salons ✦ Hotels ✦ Gyms ✦ Real Estate ✦ Jewellery ✦ Fashion Stores ✦ Car Showrooms ✦ Weddings ✦ Academies ✦ </span></div></div>
 
 <!-- 5 ALL SITES -->
@@ -319,4 +358,4 @@ rs();addEventListener('resize',rs);
 (function tick(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.s;p.x+=p.dx;if(p.y<-6){p.y=H+6;p.x=Math.random()*W}
 x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(255,'+(40+Math.random()*40|0)+',45,'+p.o+')';x.shadowColor='rgba(255,30,45,.9)';x.shadowBlur=12;x.fill()});
 requestAnimationFrame(tick)})();
-</script></body></html>
+</script><script>(function(){var p=0,el=document.getElementById("lpct"),f=document.getElementById("lfill"),L=document.getElementById("loader");var iv=setInterval(function(){p=Math.min(100,p+Math.ceil(Math.random()*14));el.textContent=p;f.style.width=p+"%";if(p>=100){clearInterval(iv);setTimeout(function(){L.classList.add("done");setTimeout(function(){L.remove()},700)},250)}},90)})();</script></body></html>

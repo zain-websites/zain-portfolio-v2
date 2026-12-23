@@ -175,6 +175,22 @@ h2{font-size:clamp(2rem,5.5vw,3.4rem)}
 .contact{grid-template-columns:1fr;max-width:760px;margin:auto;text-align:center}
 .contact .lines{text-align:left}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.portrait{order:2;max-height:52svh}.hero-grid>div:first-child{padding:40px 26px 10px}.hero h1{white-space:normal}.stats{grid-template-columns:1fr 1fr}.bio{grid-template-columns:1fr}.bio-img{margin-top:70px}}
+/* 3D SCROLL SHOWCASE */
+.show3d{position:relative;height:260svh}
+.show3d-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.show3d-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Archivo;font-weight:900;font-size:clamp(5rem,24vw,20rem);line-height:.9;text-align:center;color:transparent;-webkit-text-stroke:2px rgba(255,60,60,.4);white-space:nowrap;pointer-events:none}
+.show3d-word b{display:block;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 60px rgba(255,30,45,.55)}
+.phone3d{position:relative;width:min(300px,72vw);aspect-ratio:9/18.5;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 40px 70px rgba(255,30,45,.45))}
+.phone3d .face{position:absolute;inset:0;border-radius:38px;overflow:hidden;border:3px solid rgba(255,90,90,.75);background:#0a0506;backface-visibility:hidden}
+.phone3d .face img{width:100%;height:100%;object-fit:cover}
+.phone3d .back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,#1a0508,#c40012);text-align:center;padding:24px}
+.phone3d .back strong{font-family:Archivo;font-size:2rem;text-transform:uppercase;line-height:1}
+.phone3d .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:38%;height:20px;background:#000;border-radius:99px;z-index:2}
+.show3d-cap{position:absolute;bottom:7svh;left:0;right:0;text-align:center;padding:0 24px}
+.show3d-cap strong{font-family:Archivo;text-transform:uppercase;font-size:clamp(1.2rem,5vw,2rem)}
+.show3d-cap span{display:block;color:var(--mut);font-size:.9rem;margin-top:6px}
+.show3d-hint{position:absolute;top:96px;left:0;right:0;text-align:center;letter-spacing:.4em;font-size:.66rem;text-transform:uppercase;color:var(--red2);font-weight:800}
+@media(prefers-reduced-motion:reduce){.show3d{height:100svh}}
 </style></head><body><div id="loader"><b><span id="lpct">0</span><i>%</i></b><div class="lbar"><i id="lfill"></i></div><p>Every website drives real business</p></div>
 <canvas id="embers" aria-hidden="true"></canvas>
 <header class="nav" id="nav">
@@ -212,6 +228,14 @@ h2{font-size:clamp(2rem,5.5vw,3.4rem)}
 <p style="color:var(--mut);margin-top:14px">Every build below is a full working system, not a screenshot: real menus with a photo for every item, booking flows with totals, counter billing with printable receipts, carts with discount codes.</p>
 <ul class="ticks"><li>Design + development + launch handled for you</li><li>Free-tier hosting — no monthly platform fees to start</li><li>WhatsApp ordering &amp; enquiries built into every site</li><li>Admin panels to update menus, prices &amp; products yourself</li></ul>
 <a class="btn red" href="#pricing">See Packages</a></div>
+</div></section>
+
+<!-- 3D SCROLL SHOWCASE -->
+<section class="show3d" id="show3d" aria-label="3D website showcase"><div class="show3d-sticky">
+<p class="show3d-hint">Scroll — watch it turn</p>
+<div class="show3d-word" id="showWord">PREMIUM<b>WEBSITES</b></div>
+<div class="phone3d" id="phone3d"><div class="face"><span class="notch"></span><img id="phoneImg" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=900&auto=format&fit=crop" alt="Live website preview"></div><div class="face back"><strong>Zain Web Developer</strong><span>18 live demos · Pakistan → Worldwide</span><span>WhatsApp 0307 9591547</span></div></div>
+<div class="show3d-cap"><strong id="phoneName">Chai &amp; Crumb Café</strong><span>Keep scrolling — every turn is a real live website</span></div>
 </div></section>
 
 <!-- 3 SKILLS + ROTATING SITES -->
@@ -358,4 +382,18 @@ rs();addEventListener('resize',rs);
 (function tick(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.s;p.x+=p.dx;if(p.y<-6){p.y=H+6;p.x=Math.random()*W}
 x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(255,'+(40+Math.random()*40|0)+',45,'+p.o+')';x.shadowColor='rgba(255,30,45,.9)';x.shadowBlur=12;x.fill()});
 requestAnimationFrame(tick)})();
+// scroll-driven 3D phone
+(function(){const sec=$('#show3d'),ph=$('#phone3d'),img=$('#phoneImg'),nm=$('#phoneName'),wd=$('#showWord');
+const slides=[['Chai & Crumb Café','https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=900&auto=format&fit=crop'],['Saffron & Smoke','https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=900&auto=format&fit=crop'],['Velvet Aura Salon','https://images.unsplash.com/photo-1559599101-f09722fb4948?q=80&w=900&auto=format&fit=crop'],['The Pearl Hotel','https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=900&auto=format&fit=crop'],['IronPulse Fitness','https://images.unsplash.com/photo-1576678927484-cc907957088c?q=80&w=900&auto=format&fit=crop'],['Skyline Estates','https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=900&auto=format&fit=crop']];
+slides.forEach(s=>{const i=new Image();i.src=s[1]});
+let cur=-1,ticking=false;
+function upd(){ticking=false;const r=sec.getBoundingClientRect(),total=sec.offsetHeight-innerHeight;
+const p=Math.min(1,Math.max(0,-r.top/total));
+const rot=p*720,tilt=Math.sin(p*Math.PI*2)*10,sc=.92+Math.sin(p*Math.PI)*.16;
+ph.style.transform='perspective(1200px) rotateY('+rot+'deg) rotateX('+tilt+'deg) scale('+sc+')';
+wd.style.transform='translate(-50%,-50%) translateX('+((p-.5)*-90)+'px)';
+const idx=Math.min(slides.length-1,Math.floor(p*slides.length));
+if(idx!==cur){cur=idx;img.src=slides[idx][1];nm.textContent=slides[idx][0]}}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',upd);upd()})();
 </script><script>(function(){var p=0,el=document.getElementById("lpct"),f=document.getElementById("lfill"),L=document.getElementById("loader");var iv=setInterval(function(){p=Math.min(100,p+Math.ceil(Math.random()*14));el.textContent=p;f.style.width=p+"%";if(p>=100){clearInterval(iv);setTimeout(function(){L.classList.add("done");setTimeout(function(){L.remove()},700)},250)}},90)})();</script></body></html>
